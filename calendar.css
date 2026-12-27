@@ -1,0 +1,430 @@
+
+/* ===== Block: dzDesktopUIPro ===== */
+/* ==========================================================================
+   DESKTOP UI ENHANCEMENT — STRICTLY ISOLATED TO TABLET-LANDSCAPE & DESKTOP
+   Mobile layout (<1024px) is 100% untouched.
+   Tested target viewports: 1366×768, 1440×900, 1920×1080, 2560×1440
+   ========================================================================== */
+
+/* --- 1. Base Desktop / Laptop (>=1024px) --- */
+@media (min-width:1024px){
+  html, body{
+    overflow-x:clip;
+  }
+
+  /* Center header harmoniously with main content */
+  header.dz-has-auth{
+    max-width:1420px;
+    margin:0 auto !important;
+    padding-inline:24px !important;
+    box-sizing:border-box;
+  }
+  .dz-header-top-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+  }
+
+  /* Consistent 4-button top navigation bar */
+  #hubShell{
+    width:100% !important;
+    max-width:100% !important;
+    box-sizing:border-box;
+  }
+  .hub-primary-grid{
+    display:grid !important;
+    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+    gap:14px !important;
+    align-items:stretch !important;
+    margin-bottom:14px !important;
+  }
+  .hub-big-btn{
+    height:100% !important;
+    min-height:102px !important;
+    padding:14px 16px !important;
+    display:flex !important;
+    flex-direction:column !important;
+    justify-content:center !important;
+    align-items:center !important;
+    text-align:center !important;
+    box-sizing:border-box !important;
+  }
+  .hub-big-title{
+    font-size:1.06rem !important;
+    line-height:1.3 !important;
+  }
+  .hub-big-sub{
+    font-size:.82rem !important;
+    line-height:1.45 !important;
+    max-width:96%;
+  }
+
+  /* Menu grids balanced for desktop */
+  body[data-page="menu-cal"] .hub-cards-grid,
+  body[data-page="menu-discover"] .hub-cards-grid,
+  body[data-page="menu-smart"] .hub-cards-grid{
+    display:grid !important;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr)) !important;
+    gap:14px !important;
+  }
+
+  /* Non-calendar standalone pages centered cleanly */
+  body[data-page]:not([data-page="cal-calendar"]) main{
+    display:block !important;
+    max-width:1360px !important;
+    margin:14px auto 28px !important;
+    padding:0 24px !important;
+    box-sizing:border-box !important;
+  }
+
+  /* Encyclopedia & Universal Search modals sized comfortably for desktop */
+  #dzEncyclopediaHub .dz-eco-shell{
+    width:min(1320px,94vw) !important;
+    height:min(90vh,900px) !important;
+  }
+  #dzGlobalSearchDialog{
+    width:min(760px,90vw) !important;
+    max-height:82vh !important;
+  }
+}
+
+/* --- 2. Standard Laptop 1280px–1439px (targets 1366×768) --- */
+@media (min-width:1120px){
+  body[data-page="cal-calendar"] main{
+    display:grid !important;
+    max-width:1340px !important;
+    margin:14px auto 28px !important;
+    padding:0 18px !important;
+    box-sizing:border-box !important;
+    /* RTL 3-column layout: Right = Events | Center = Calendar | Left = Notes/Tasks/Alerts */
+    grid-template-columns:minmax(240px,265px) minmax(0,1fr) minmax(240px,265px) !important;
+    gap:16px !important;
+    align-items:start !important;
+  }
+  body[data-page="cal-calendar"] main > #hubShell,
+  body[data-page="cal-calendar"] main > #legendPanel,
+  body[data-page="cal-calendar"] main > #sectionsPanel,
+  body[data-page="cal-calendar"] main > #dashboardPanel{
+    grid-column:1 / -1 !important;
+    width:100% !important;
+    min-width:0 !important;
+    margin:0 !important;
+  }
+  body[data-page="cal-calendar"] main > .events-side-panel{
+    display:block !important;
+    grid-column:1 !important;
+    grid-row:5 !important;
+    min-width:0 !important;
+    margin:0 !important;
+    position:sticky;
+    top:12px;
+    max-height:calc(100vh - 28px);
+    overflow-y:auto;
+    scrollbar-width:thin;
+  }
+  body[data-page="cal-calendar"] main > .hub-cal-main{
+    display:block !important;
+    grid-column:2 !important;
+    grid-row:5 !important;
+    min-width:0 !important;
+    margin:0 !important;
+  }
+  body[data-page="cal-calendar"] main > .desktop-notes{
+    display:block !important;
+    grid-column:3 !important;
+    grid-row:5 !important;
+    min-width:0 !important;
+    margin:0 !important;
+    position:sticky;
+    top:12px;
+    max-height:calc(100vh - 28px);
+    overflow-y:auto;
+    scrollbar-width:thin;
+  }
+  /* Keep charts contained without horizontal overflow */
+  body[data-page="cal-stats"] canvas,
+  #mainContent svg{
+    max-width:100% !important;
+    height:auto;
+  }
+}
+
+/* --- 3. Medium Desktop 1440px–1919px (targets 1440×900) --- */
+@media (min-width:1440px){
+  header.dz-has-auth{
+    max-width:1420px;
+  }
+  body[data-page]:not([data-page="cal-calendar"]) main{
+    max-width:1420px !important;
+    padding:0 24px !important;
+  }
+  body[data-page="cal-calendar"] main{
+    max-width:1420px !important;
+    grid-template-columns:minmax(265px,285px) minmax(0,1fr) minmax(265px,285px) !important;
+    gap:18px !important;
+    padding:0 24px !important;
+  }
+}
+
+/* --- 4. Full HD Desktop 1920px–2559px (targets 1920×1080) --- */
+@media (min-width:1920px){
+  header.dz-has-auth{
+    max-width:1620px;
+  }
+  body[data-page]:not([data-page="cal-calendar"]) main{
+    max-width:1620px !important;
+    padding:0 28px !important;
+  }
+  body[data-page="cal-calendar"] main{
+    max-width:1620px !important;
+    grid-template-columns:minmax(290px,310px) minmax(0,1fr) minmax(290px,310px) !important;
+    gap:20px !important;
+    padding:0 28px !important;
+  }
+}
+
+/* --- 5. QHD / Ultrawide Desktop (>=2560px, targets 2560×1440) --- */
+@media (min-width:2560px){
+  header.dz-has-auth{
+    max-width:1760px;
+  }
+  body[data-page]:not([data-page="cal-calendar"]) main{
+    max-width:1760px !important;
+    padding:0 32px !important;
+  }
+  body[data-page="cal-calendar"] main{
+    max-width:1760px !important;
+    grid-template-columns:minmax(310px,330px) minmax(0,1fr) minmax(310px,330px) !important;
+    gap:22px !important;
+    padding:0 32px !important;
+  }
+}
+
+/* ===== Block: dzDesktopGridStabilityFix ===== */
+/* Final desktop calendar layout correction: explicit placement for every direct child.
+   Mobile/tablet portrait layout is intentionally left unchanged. */
+@media (min-width:1120px){
+  body[data-page="cal-calendar"] main{
+    display:grid!important;
+    grid-template-columns:minmax(240px,265px) minmax(0,1fr) minmax(240px,265px)!important;
+    grid-auto-flow:row!important;
+    align-items:start!important;
+  }
+  body[data-page="cal-calendar"] main > #hubShell{grid-column:1/-1!important;grid-row:1!important}
+  body[data-page="cal-calendar"] main > #legendPanel{grid-column:1/-1!important;grid-row:2!important}
+  body[data-page="cal-calendar"] main > #sectionsPanel{grid-column:1/-1!important;grid-row:3!important}
+  body[data-page="cal-calendar"] main > #dashboardPanel{grid-column:1/-1!important;grid-row:4!important}
+  body[data-page="cal-calendar"] main > .events-side-panel{grid-column:1!important;grid-row:5!important}
+  body[data-page="cal-calendar"] main > .hub-cal-main{grid-column:2!important;grid-row:5!important}
+  body[data-page="cal-calendar"] main > .desktop-notes{grid-column:3!important;grid-row:5!important}
+  body[data-page="cal-calendar"] main > #statsPanel{grid-column:1/-1!important;grid-row:6!important}
+  body[data-page="cal-calendar"] main > #countdownPanel{grid-column:1/-1!important;grid-row:7!important}
+  body[data-page="cal-calendar"] main > #sourceSummaryPanel{grid-column:1/-1!important;grid-row:8!important}
+  body[data-page="cal-calendar"] main > .panel.note{grid-column:1/-1!important;grid-row:9!important}
+  body[data-page="cal-calendar"] main > .events-side-panel,
+  body[data-page="cal-calendar"] main > .hub-cal-main,
+  body[data-page="cal-calendar"] main > .desktop-notes{
+    min-width:0!important;
+    align-self:start!important;
+  }
+}
+@media (min-width:1120px) and (max-width:1439px){
+  body[data-page="cal-calendar"] main{max-width:1340px!important}
+}
+@media (min-width:1440px) and (max-width:1919px){
+  body[data-page="cal-calendar"] main{max-width:1420px!important}
+}
+@media (min-width:1920px) and (max-width:2559px){
+  body[data-page="cal-calendar"] main{max-width:1620px!important}
+}
+@media (min-width:2560px){
+  body[data-page="cal-calendar"] main{max-width:1760px!important}
+}
+/* Narrow laptop/tablet landscape: avoid squeezing the calendar into three tiny columns. */
+@media (min-width:1024px) and (max-width:1119px){
+  body[data-page="cal-calendar"] main{
+    display:block!important;
+    max-width:980px!important;
+    margin:14px auto 28px!important;
+    padding:0 16px!important;
+  }
+  body[data-page="cal-calendar"] main > .desktop-notes{display:none!important}
+  body[data-page="cal-calendar"] main > .events-side-panel{display:block!important}
+}
+
+/* ===== Interactive Legend Key Filtering (v3.3) ===== */
+.legend{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+}
+.legend button.key,
+.legend .key{
+  appearance:none;
+  -webkit-appearance:none;
+  border:1px solid var(--border, rgba(0,107,67,.18));
+  background:var(--surface, #ffffff);
+  color:var(--text, #0f172a);
+  font-family:inherit;
+  font-size:12.5px;
+  font-weight:700;
+  padding:6px 12px;
+  border-radius:999px;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  cursor:pointer;
+  transition:transform .22s cubic-bezier(.22,1,.36,1), box-shadow .22s ease, background-color .22s ease, border-color .22s ease, opacity .22s ease;
+  box-shadow:0 1px 3px rgba(0,0,0,.05);
+}
+.legend button.key:hover{
+  transform:translateY(-2px) scale(1.02);
+  box-shadow:0 6px 14px rgba(0,107,67,.14);
+  border-color:var(--key-color, var(--green, #006b43));
+}
+.legend button.key:active{
+  transform:translateY(0) scale(.97);
+}
+.legend button.key:focus-visible{
+  outline:2px solid var(--key-color, var(--green, #006b43));
+  outline-offset:2px;
+}
+.legend button.key.active{
+  background:var(--key-color, var(--green, #006b43));
+  color:#fff !important;
+  border-color:transparent;
+  box-shadow:0 8px 20px rgba(0,0,0,.18), 0 0 0 3px color-mix(in srgb, var(--key-color, #006b43) 28%, transparent);
+  transform:translateY(-1px) scale(1.03);
+}
+.legend button.key.active .dot{
+  background:#fff !important;
+  box-shadow:0 0 0 2px rgba(255,255,255,.35);
+}
+.legend button.key.active .key-count{
+  background:rgba(255,255,255,.24);
+  color:#fff;
+}
+.legend.has-filter button.key:not(.active):not(.key-all){
+  opacity:.48;
+  filter:saturate(.6);
+}
+.legend.has-filter button.key:not(.active):not(.key-all):hover{
+  opacity:1;
+  filter:none;
+}
+.legend .key-count{
+  font-size:11px;
+  font-weight:800;
+  padding:1px 7px;
+  border-radius:999px;
+  background:rgba(15,23,42,.07);
+  color:inherit;
+  line-height:1.4;
+}
+.legend-filter-banner{
+  margin-top:10px;
+  padding:9px 14px;
+  border-radius:12px;
+  background:color-mix(in srgb, var(--active-key-color, #006b43) 12%, var(--surface, #fff));
+  border:1px solid color-mix(in srgb, var(--active-key-color, #006b43) 35%, transparent);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  font-size:13px;
+  font-weight:700;
+  animation:dzLegendBannerIn .28s cubic-bezier(.22,1,.36,1) both;
+}
+.legend-filter-banner[hidden]{display:none !important;}
+.legend-filter-banner .lfb-dot{
+  width:10px;height:10px;border-radius:50%;display:inline-block;margin-inline-end:6px;
+}
+.legend-filter-banner .lfb-clear{
+  appearance:none;border:0;cursor:pointer;
+  background:var(--active-key-color, #006b43);color:#fff;
+  font-family:inherit;font-size:12px;font-weight:800;
+  padding:5px 12px;border-radius:999px;
+  transition:transform .18s ease, opacity .18s ease;
+}
+.legend-filter-banner .lfb-clear:hover{transform:scale(1.04);opacity:.92;}
+body.dark-mode .legend button.key{
+  background:rgba(30,41,59,.78);
+  color:#e2e8f0;
+  border-color:rgba(148,163,184,.24);
+}
+body.dark-mode .legend .key-count{
+  background:rgba(255,255,255,.12);
+}
+body.dark-mode .legend-filter-banner{
+  background:color-mix(in srgb, var(--active-key-color, #10b981) 18%, rgba(15,23,42,.88));
+  color:#f1f5f9;
+}
+/* Smooth highlight animation for filtered calendar events */
+#calendar.dz-filter-anim .day,
+#calendar.dz-filter-anim .event,
+#yearView.dz-filter-anim .year-month-card{
+  animation:dzEventPop .32s cubic-bezier(.22,1,.36,1) both;
+}
+
+/* ===== Interactive Legend Filter Highlights & Jump Button (v3.4) ===== */
+.legend-hint{
+  margin:6px 0 8px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted, #475569);
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.legend-filter-banner .lfb-info{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.legend-filter-banner .lfb-actions{
+  display:inline-flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+}
+.legend-filter-banner .lfb-jump{
+  appearance:none;
+  border:1px solid var(--active-key-color, #006b43);
+  background:var(--surface, #fff);
+  color:var(--active-key-color, #006b43);
+  font-family:inherit;
+  font-size:12px;
+  font-weight:800;
+  padding:5px 12px;
+  border-radius:999px;
+  cursor:pointer;
+  transition:transform .18s ease, background-color .18s ease, color .18s ease;
+}
+.legend-filter-banner .lfb-jump:hover{
+  transform:translateY(-1px);
+  background:var(--active-key-color, #006b43);
+  color:#fff;
+}
+#calendar.dz-has-cat-filter .day:not(.dz-cat-match){
+  opacity:.42;
+  filter:saturate(.55);
+  transition:opacity .25s ease, filter .25s ease;
+}
+#calendar.dz-has-cat-filter .day.dz-cat-match{
+  box-shadow:0 0 0 2px var(--dz-match-color, #006b43), 0 8px 18px rgba(0,0,0,.1);
+  border-color:var(--dz-match-color, #006b43) !important;
+  opacity:1 !important;
+  transition:box-shadow .25s ease, transform .25s ease;
+}
+#calendar.dz-has-cat-filter .day.dz-cat-match:hover{
+  transform:translateY(-2px);
+}
+body.dark-mode .legend-hint{color:#94a3b8;}
+body.dark-mode .legend-filter-banner .lfb-jump{
+  background:rgba(15,23,42,.75);
+  color:#e2e8f0;
+  border-color:var(--active-key-color, #10b981);
+}
